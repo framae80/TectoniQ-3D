@@ -26,25 +26,37 @@ Both files are attached to the [v1.0 release](https://github.com/framae80/Tecton
 
 | File | Size | Content |
 |---|---|---|
-| `TectoniQ-3D_v1.0_plugin_20261203.zip` | 159 MB | The plugin, ready to install in QGIS, including the bundled Python packages (`vendor/`) |
+| `TectoniQ-3D_v1.0_plugin_noGemPy_20261203.zip` | 148 MB | The plugin, ready to install in QGIS, with its bundled Python packages (`vendor/`). GemPy is not included: see [Installation](#installation) |
 | `TectoniQ-3D_synthetic_example_dataset_20261203.zip` | 262 MB | A complete example workspace built on a fully synthetic geological model |
 
 ## Requirements
 
 - **QGIS 3.40 LTR on Windows** is the tested environment (Python 3.12).
-- The plugin zip includes NumPy, pandas, Matplotlib, Pillow, PyVista/VTK and GemPy, built for Windows and Python 3.12.
+- The plugin zip includes NumPy, pandas, Matplotlib, Pillow and PyVista/VTK, built for Windows and Python 3.12.
   - On other operating systems or Python versions, rebuild `vendor/site-packages` from `requirements.txt` (see `vendor/build_vendor_bundle.ps1`).
-- The following packages are optional and are installed separately:
+- The following packages are installed separately:
+  - **GemPy** (gempy 2025.2.0, gempy_engine 2025.2.0, gempy_viewer 2025.1.6), for the implicit model. Install it with the script provided with the plugin (see [Installation](#installation)). Without GemPy, everything except the GemPy tab works.
   - **segyio**, for importing and converting SEG-Y files. Without it, everything else still works.
   - **PyTorch** (CPU), for the GemPy PyTorch backend. Install it with `tools/install_pytorch_qgis.ps1`.
   - **ffmpeg**, for recording videos of the 3D view.
 
 ## Installation
 
-1. Download `TectoniQ-3D_v1.0_plugin_20261203.zip` from the release page. Do **not** unzip it.
+1. Download `TectoniQ-3D_v1.0_plugin_noGemPy_20261203.zip` from the release page. Do **not** unzip it.
 2. In QGIS, open **Plugins → Manage and Install Plugins… → Install from ZIP**, select the file and click **Install Plugin**.
 3. Open the plugin from the toolbar or the Plugins menu. The TectoniQ-3D dock appears.
-4. (Optional) To import SEG-Y files, install segyio for the Python that ships with QGIS. Open the **OSGeo4W Shell** and run:
+4. To use the GemPy tab, install GemPy:
+   1. Close QGIS.
+   2. Open the plugin folder. It is usually `%APPDATA%\QGIS\QGIS3\profiles\default\python\plugins\TectoniQ-3D`.
+   3. In its `tools` folder, run `install_gempy.ps1`: right-click it and choose **Run with PowerShell**, or run it from a PowerShell window:
+      ```
+      powershell -ExecutionPolicy Bypass -File install_gempy.ps1
+      ```
+      It finds the QGIS Python automatically. If it does not, add `-QgisPython "C:\Program Files\QGIS 3.40.0\apps\Python312\python.exe"`, adapted to your installation.
+   4. Restart QGIS.
+
+   The script downloads the three GemPy packages from PyPI into the plugin's `vendor\site-packages` folder. It then applies three small TectoniQ-3D patches (`tools/gempy_patches`). Without them, a fault set to offset only specific groups offsets nothing. Run the script again after every reinstall or update of the plugin, because QGIS replaces the plugin folder. `install_gempy.ps1 -Check` reports the installed versions and patches.
+5. (Optional) To import SEG-Y files, install segyio for the Python that ships with QGIS. Open the **OSGeo4W Shell** and run:
    ```
    python -m pip install --user segyio==1.9.14
    ```
@@ -82,7 +94,7 @@ To open the example:
 
 TectoniQ-3D is experimental and under active development. It has been used mainly on Windows with QGIS 3.40. Known issues in this version:
 
-- **gempy_engine 2025.2.0 (bundled) fault-drift bug.**
+- **gempy_engine 2025.2.0 fault-drift bug.**
   - **Symptom:** in groups offset by faults, a few grid cells per evaluation chunk receive a wrong fault term. They appear as isolated cells of another unit in the lithology block.
   - **Cause:** `gempy_engine/modules/kernel_constructor/_kernels_assembler.py`, `create_scalar_kernel`.
   - **In the example dataset:** the stored GemPy result was computed with a corrected kernel. A new **Compute** in QGIS with this plugin version will show the isolated cells again.
@@ -109,3 +121,4 @@ Francesco E. Maesano – INGV, SismoLab-3D (francesco.maesano@ingv.it)
 
 TectoniQ-3D builds on QGIS, GemPy, PyVista/VTK, NumPy, pandas, Matplotlib and segyio. We thank their developers and communities.
 
+GemPy (gempy, gempy_engine, gempy_viewer) is © the GemPy developers and is licensed under the European Union Public Licence 1.2 (EUPL-1.2). It is not distributed with TectoniQ-3D. The patches in `tools/gempy_patches` are modifications of GemPy, distributed under the same licence.
