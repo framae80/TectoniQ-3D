@@ -115,7 +115,11 @@ Francesco E. Maesano – INGV, SismoLab-3D (francesco.maesano@ingv.it)
 
 ## License
 
-*To be defined.*
+Copyright (C) 2026 Francesco E. Maesano (SismoLab-3D, INGV)
+
+TectoniQ-3D is free software, released under the [GNU General Public License, version 3 (GPL-3.0)](LICENSE). You may use, study, change and redistribute it under the terms of that licence. If you distribute a modified version, it must be released under the same licence with its source code. The software comes with no warranty.
+
+The Python packages bundled in `vendor/` keep their own licences, which are included in their folders.
 
 ## Acknowledgements
 
