@@ -22,12 +22,12 @@ TectoniQ-3D is developed at the SismoLab-3D laboratory of INGV (Istituto Naziona
 
 ## Downloads
 
-Both files are attached to the [v1.0 release](https://github.com/framae80/TectoniQ-3D/releases/tag/v1.0) and are not in the repository file list:
+The files are attached to the releases and are not in the repository file list:
 
-| File | Size | Content |
-|---|---|---|
-| `TectoniQ-3D_v1.0_plugin_noGemPy_20261203.zip` | 148 MB | The plugin, ready to install in QGIS, with its bundled Python packages (`vendor/`). GemPy is not included: see [Installation](#installation) |
-| `TectoniQ-3D_synthetic_example_dataset_20261203.zip` | 262 MB | A complete example workspace built on a fully synthetic geological model |
+| File | Release | Size | Content |
+|---|---|---|---|
+| `TectoniQ-3D_v1.0.1_plugin_noGemPy_20261216.zip` | [v1.0.1](https://github.com/framae80/TectoniQ-3D/releases/tag/v1.0.1) | 145 MB | The plugin, ready to install in QGIS, with its bundled Python packages (`vendor/`). GemPy is not included: see [Installation](#installation) |
+| `TectoniQ-3D_synthetic_example_dataset_20261203.zip` | [v1.0](https://github.com/framae80/TectoniQ-3D/releases/tag/v1.0) | 262 MB | A complete example workspace built on a fully synthetic geological model |
 
 ## Requirements
 
@@ -42,7 +42,7 @@ Both files are attached to the [v1.0 release](https://github.com/framae80/Tecton
 
 ## Installation
 
-1. Download `TectoniQ-3D_v1.0_plugin_noGemPy_20261203.zip` from the release page. Do **not** unzip it.
+1. Download `TectoniQ-3D_v1.0.1_plugin_noGemPy_20261216.zip` from the [v1.0.1 release page](https://github.com/framae80/TectoniQ-3D/releases/tag/v1.0.1). Do **not** unzip it.
 2. In QGIS, open **Plugins → Manage and Install Plugins… → Install from ZIP**, select the file and click **Install Plugin**.
 3. Open the plugin from the toolbar or the Plugins menu. The TectoniQ-3D dock appears.
 4. To use the GemPy tab, install GemPy:
